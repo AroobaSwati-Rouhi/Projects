@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Inventory</title>
+
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen">
+
+<div class="max-w-6xl mx-auto p-6">
+
+  <!-- Header -->
+  <div class="flex flex-col sm:flex-row justify-between items-center mb-6 gap-3">
+    <h1 class="text-3xl font-bold text-gray-800">Product Inventory</h1>
+
+    <!-- Add Product Button -->
+    <button id="addProductBtn" class="bg-indigo-600 hover:bg-indigo-700 text-white font-medium px-5 py-2 rounded-lg shadow transition duration-200">
+      + Add Product
+    </button>
+  </div>
+
+  <!-- Filter Category -->
+  <div class="mb-4">
+    <select id="categoryFilter" class="border p-2 rounded w-full sm:w-64">
+      <option value="">All Categories</option>
+      <option value="electronics">Electronics</option>
+      <option value="jewelery">Jewelery</option>
+      <option value="men's clothing">Men's Clothing</option>
+      <option value="women's clothing">Women's Clothing</option>
+    </select>
+  </div>
+  <input
+id="searchInput"
+type="text"
+placeholder="Search products..."
+class="border p-2 rounded w-full sm:w-72 mb-4"
+/>
+
+  <!-- Products Grid -->
+  <div id="productContainer" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+    <!-- Product cards will be appended here -->
+  </div>
+
+  <!-- Empty State -->
+  <p id="emptyState" class="text-center text-gray-500 hidden mt-10">No products found.</p>
+
+</div>
+
+<!-- Modal -->
+<div id="productModal" class="fixed inset-0 bg-black bg-opacity-40 hidden items-center justify-center">
+  <div class="bg-white p-6 rounded-lg w-full max-w-md shadow-lg">
+    <h2 id="modalTitle" class="text-xl font-bold mb-4">Add Product</h2>
+    <form id="productForm" class="space-y-3">
+
+      <input type="hidden" id="productId">
+
+      <input type="text" id="title" placeholder="Title" required class="w-full border p-2 rounded"/>
+      <input type="number" id="price" placeholder="Price" step="0.01" required class="w-full border p-2 rounded"/>
+      <input type="text" id="description" placeholder="Description" required class="w-full border p-2 rounded"/>
+      <input type="text" id="image" placeholder="Image URL" required class="w-full border p-2 rounded"/>
+      <input type="text" id="category" placeholder="Category" required class="w-full border p-2 rounded"/>
+
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" id="cancelBtn" class="px-3 py-2 bg-gray-400 text-white rounded">Cancel</button>
+        <button type="submit" class="px-3 py-2 bg-green-600 text-white rounded">Save</button>
+      </div>
+
+    </form>
+  </div>
+</div>
+
+<!-- Toast Notification -->
+<div id="toast" class="fixed top-5 right-5 bg-green-500 text-white px-4 py-2 rounded shadow-lg opacity-0 transition-opacity duration-300">
+  Success!
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
