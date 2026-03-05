@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modern Todo App</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gradient-to-br from-green-100 to-green-200 min-h-screen flex items-center justify-center p-4">
+
+  <div class="bg-white shadow-2xl rounded-2xl w-full max-w-2xl p-6">
+
+    <!-- Header -->
+    <h1 class="text-3xl font-bold text-center text-green-700 mb-6">
+      Todo App
+    </h1>
+
+    <!-- Input Section -->
+    <div class="flex flex-col sm:flex-row gap-3 mb-6">
+      <input 
+        id="taskInput"
+        type="text"
+        placeholder="Enter your task..."
+        class="flex-1 border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-400"
+      />
+
+      <button 
+        id="addBtn"
+        class="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-lg transition"
+      >
+        Create
+      </button>
+    </div>
+
+    <!-- Task List -->
+    <ul id="taskList" class="space-y-3"></ul>
+
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    // ===============================
+    // State Management
+    // ===============================
+
+    let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+    const taskInput = document.getElementById("taskInput");
+    const addBtn = document.getElementById("addBtn");
+    const taskList = document.getElementById("taskList");
+
+    // ===============================
+    // Save to Local Storage
+    // ===============================
+
+    const saveToLocalStorage = () => {
+      localStorage.setItem("tasks", JSON.stringify(tasks));
+    };
+
+    // ===============================
+    // Render Tasks
+    // ===============================
+
+    const renderTasks = () => {
+      taskList.innerHTML = "";
+
+      tasks.forEach((task, index) => {
+
+        const li = document.createElement("li");
+        li.className = "flex justify-between items-center bg-gray-100 p-4 rounded-lg shadow-sm";
+
+        li.innerHTML = `
+          <div class="flex items-center gap-3">
+            <input 
+              type="checkbox"
+              ${task.completed ? "checked" : ""}
+              onchange="toggleComplete(${index})"
+              class="w-5 h-5 accent-green-600"
+            />
+            <span class="${task.completed ? 'line-through text-gray-400' : ''}">
+              ${task.text}
+            </span>
+          </div>
+
+          <div class="flex gap-2">
+            <button 
+              onclick="editTask(${index})"
+              class="bg-yellow-400 hover:bg-yellow-500 text-white px-3 py-1 rounded-md text-sm"
+            >
+              Edit
+            </button>
+
+            <button 
+              onclick="deleteTask(${index})"
+              class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded-md text-sm"
+            >
+              Delete
+            </button>
+          </div>
+        `;
+
+        taskList.appendChild(li);
+      });
+
+      saveToLocalStorage();
+    };
+
+    // ===============================
+    // Add Task
+    // ===============================
+
+    const addTask = () => {
+      const text = taskInput.value.trim();
+
+      if (!text) {
+        alert("Please enter a task");
+        return;
+      }
+
+      tasks.push({
+        text,
+        completed: false
+      });
+
+      taskInput.value = "";
+      renderTasks();
+    };
+
+    // ===============================
+    // Delete Task
+    // ===============================
+
+    const deleteTask = (index) => {
+      tasks.splice(index, 1);
+      renderTasks();
+    };
+
+    // ===============================
+    // Edit Task
+    // ===============================
+
+    const editTask = (index) => {
+      const newText = prompt("Edit your task:", tasks[index].text);
+
+      if (newText !== null && newText.trim() !== "") {
+        tasks[index].text = newText.trim();
+        renderTasks();
+      }
+    };
+
+    // ===============================
+    // Toggle Complete
+    // ===============================
+
+    const toggleComplete = (index) => {
+      tasks[index].completed = !tasks[index].completed;
+      renderTasks();
+    };
+
+    // ===============================
+    // Event Listeners
+    // ===============================
+
+    addBtn.addEventListener("click", addTask);
+
+    taskInput.addEventListener("keypress", function(e) {
+      if (e.key === "Enter") {
+        addTask();
+      }
+    });
+
+    // Initial Render
+    renderTasks();
+
+  </script>
+</body>
+</html>

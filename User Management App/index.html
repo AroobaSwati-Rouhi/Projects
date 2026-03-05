@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User Management System</title>
+
+<!-- Tailwind CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+<body class="bg-gray-100 min-h-screen" style="background-color: rgb(233, 217, 193);">
+
+<div class="max-w-6xl mx-auto p-6">
+
+<!-- Header -->
+<div class="flex justify-between items-center mb-6">
+<h1 class="text-3xl font-bold text-gray-800" style="color: rgb(180, 88, 103);"><strong>User Management</strong></h1>
+
+<div class="flex justify-between items-center mb-4">
+<input
+id="searchInput"
+type="text"
+placeholder="🔍 Search users..."
+class="border border-gray-300 p-2 rounded-lg w-72 focus:outline-none focus:ring-2 focus:ring-blue-500"
+/>
+
+</div>
+
+
+<button
+id="addUserBtn"
+class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded shadow">
+Add User
+</button>
+</div>
+
+<!-- User Table -->
+<div class="bg-white shadow rounded-lg overflow-x-auto">
+
+<table class="min-w-full text-sm text-left" style="background-color: rgb(233, 210, 214);">
+
+<thead class="bg-gray-200">
+<tr>
+<th class="p-3">ID</th>
+<th class="p-3">First Name</th>
+<th class="p-3">Last Name</th>
+<th class="p-3">Email</th>
+<th class="p-3">Phone</th>
+<th class="p-3 text-center">Actions</th>
+</tr>
+</thead>
+
+<tbody id="userTableBody">
+
+<!-- Users will appear here -->
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<!-- Modal -->
+<div id="userModal"
+class="fixed inset-0 bg-black bg-opacity-40 hidden items-center justify-center">
+
+<div class="bg-white p-6 rounded-lg w-full max-w-md">
+
+<h2 id="modalTitle" class="text-xl font-bold mb-4">Add User</h2>
+
+<form id="userForm" class="space-y-3">
+
+<input type="hidden" id="userId">
+
+<input
+type="text"
+id="firstName"
+placeholder="First Name"
+required
+class="w-full border p-2 rounded"
+/>
+
+<input
+type="text"
+id="lastName"
+placeholder="Last Name"
+required
+class="w-full border p-2 rounded"
+/>
+
+<input
+type="email"
+id="email"
+placeholder="Email"
+required
+class="w-full border p-2 rounded"
+/>
+
+<input
+type="text"
+id="phone"
+placeholder="Phone"
+required
+class="w-full border p-2 rounded"
+/>
+
+<div class="flex justify-end gap-2 pt-2">
+
+<button
+type="button"
+id="cancelBtn"
+class="px-3 py-2 bg-gray-400 text-white rounded">
+Cancel
+</button>
+
+<button
+type="submit"
+class="px-3 py-2 bg-green-600 text-white rounded">
+Save
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+<script src="js/app.js"></script>
+
+</body>
+</html>
